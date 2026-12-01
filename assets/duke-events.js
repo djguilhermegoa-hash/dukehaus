@@ -169,7 +169,7 @@
       }
     }
     if (!events.length) {
-      showMessage(stale ? "Não foi possível atualizar a programação agora. " :
+      showMessage(stale ? "A agenda local está desatualizada. Consulte os próximos eventos na página oficial. " :
         "Ainda não há próximos eventos na programação. ", true);
     } else {
       showMessage(stale ? "Exibindo a última programação disponível. " : "", stale);
@@ -193,7 +193,7 @@
       const response = await fetch("data/events.json", {cache: "no-cache", signal: controller.signal});
       if (!response.ok) throw new Error("Programação indisponível");
       feed = parseFeed(await response.json());
-      render(feed);
+      render(feed, Date.now() - Date.parse(feed.syncedAt) > 12 * 60 * 60 * 1000);
       try {
         localStorage.setItem(cacheKey, JSON.stringify(feed));
       } catch {
