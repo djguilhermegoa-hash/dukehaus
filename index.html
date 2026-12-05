@@ -8,6 +8,7 @@
 <script defer src="assets/duke-lists.js?v=20261127-listas"></script>
 <style>
 .weekend-hero .hero-inner{padding:52px 0 44px}.weekend-hero h1{font-size:clamp(58px,9.9vw,138px);line-height:.88;letter-spacing:-.035em;margin:20px 0}.weekend-hero h1 .light{transform:none}.weekend-hero .hero-sub{margin:0 0 24px}.birthday-banner{display:flex;flex-direction:column;gap:7px;max-width:760px;border-left:5px solid var(--pink);background:#211523;padding:16px 20px}.birthday-banner strong{font:900 clamp(20px,3.7vw,42px)/1.05 Impact,'Arial Narrow',sans-serif;color:var(--white);letter-spacing:.015em}.birthday-banner span{font-size:13px;color:var(--muted)}.weekend-hero .hero-cta{margin-top:23px}.weekend-hero .hero-meta{margin-top:25px}.program{padding-top:45px}.program-link{display:inline-flex;margin:0 0 18px}.header-nav .nav-primary{white-space:nowrap}@media(max-width:700px){.weekend-hero .hero-inner{padding:36px 0 30px}.weekend-hero h1{font-size:clamp(43px,11.6vw,76px)}.birthday-banner{padding:12px 14px}.weekend-hero .hero-cta .btn{flex:1 1 140px}.program{padding-top:34px}.header-nav>a[href="#programacao"]{display:inline-flex;font-size:9px}.header-nav{gap:9px}} 
+#birthday-card[hidden]{display:none!important}
 </style>
 </head><body><div aria-hidden="true" class="noise"></div>
 <div aria-hidden="true" class="ticker"><div class="ticker-track"><span>✳ DUKE HAUS ✳ MONTES CLAROS ✳ A NOITE É DE QUEM VIVE ✳</span><span>✳ DUKE HAUS ✳ MONTES CLAROS ✳ A NOITE É DE QUEM VIVE ✳</span></div></div>
@@ -18,7 +19,7 @@
   <h1 id="weekend-title">COMPROU<br/>SEXTA?<span class="light">SÁBADO É OFF.</span></h1>
   <p class="hero-sub">Comprando o ingresso de sexta, você ganha entrada OFF no sábado.</p>
   <div class="birthday-banner"><strong>ANIVERSARIANTES DO MÊS NÃO PAGAM ATÉ 01H</strong><span>Nos dois eventos · sexta e sábado.</span></div>
-  <div class="hero-cta"><a class="btn btn-green" href="https://projetoblippy.vercel.app/organizador/duke-haus" target="_blank" rel="noopener noreferrer">COMPRAR INGRESSO ↗</a><a class="btn btn-outline" href="#listas">LISTA DE ANIVERSARIANTES ↓</a></div>
+  <div class="hero-cta"><a class="btn btn-green" href="https://projetoblippy.vercel.app/organizador/duke-haus" target="_blank" rel="noopener noreferrer">COMPRAR INGRESSO ↗</a></div>
   <div class="hero-meta" id="hero-events" hidden></div>
 </div></section>
 <section class="program wrap" id="programacao" aria-labelledby="program-title">
@@ -71,7 +72,7 @@
         </div>
       </div>
     </article>
-    <article class="list-card" id="birthday-card">
+    <article class="list-card" id="birthday-card" hidden inert>
       <h3 class="eyebrow">ANIVERSARIANTES DO MÊS</h3>
       <button class="btn btn-green list-toggle" id="birthday-toggle" type="button" aria-expanded="false" aria-controls="birthday-panel">ANIVERSARIANTE DO MÊS? COLOQUE SEU NOME NA LISTA</button>
       <p class="off-notice" id="birthday-benefit">Aniversariantes do mês: entrada OFF até 01h nos dois eventos de 04 e 05 de dezembro.</p>
