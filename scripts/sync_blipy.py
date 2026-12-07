@@ -316,6 +316,8 @@ def update_feed(path, now, fetch=fetch_html):
                 feed["events"].append(manual)
             else:
                 match["purchaseUrl"] = manual["purchaseUrl"]
+                if manual.get("flyerUrl"):
+                    match["flyerUrl"] = manual["flyerUrl"]
                 match["manualPurchase"] = True
         feed["events"].sort(key=lambda event: (event["startAt"], event["id"]))
     path.parent.mkdir(parents=True, exist_ok=True)
