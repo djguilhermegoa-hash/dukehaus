@@ -12,7 +12,8 @@
       "description": "Funk + Pop + Bruxaria + Arca + Björk + tudo que você quiser ouvir. SANVY · AIVE · FELIPE ALKIMIN. R$ 10 antecipado ou R$ 30 consumação.",
       "startingPrice": 10,
       "currency": "BRL",
-      "purchaseUrl": "https://projetoblippy.vercel.app/organizador/duke-haus"
+      "purchaseUrl": "https://projetoblippy.vercel.app/e/nectar-sexta-feira",
+      "manualPurchase": true
     },
     {
       "id": "4shared",
@@ -24,7 +25,8 @@
       "description": "Pop 2000 + Summer Eletrohits. URBANN B2B SYNTH · MARINHO (BH) · CRYST.",
       "startingPrice": null,
       "currency": "BRL",
-      "purchaseUrl": "https://projetoblippy.vercel.app/organizador/duke-haus"
+      "purchaseUrl": "https://blipyeventos.com.br/4sharedcom-4o-edicao__27665/",
+      "manualPurchase": true
     }
   ]
 }

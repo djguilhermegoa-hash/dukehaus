@@ -297,6 +297,27 @@ def collect_feed(now, fetch=fetch_html):
 
 def update_feed(path, now, fetch=fetch_html):
     feed = collect_feed(now, fetch)
+    # Preserve explicitly supplied ticket links for current manual events.
+    if path.is_file():
+        try:
+            manual_events = json.loads(path.read_text(encoding="utf-8")).get("events", [])
+        except (OSError, ValueError):
+            manual_events = []
+        for manual in manual_events:
+            if not manual.get("manualPurchase"):
+                continue
+            if datetime.fromisoformat(manual["endAt"] or manual["startAt"]) <= now:
+                continue
+            match = next((event for event in feed["events"]
+                          if event["startAt"][:10] == manual["startAt"][:10]
+                          and (manual["id"].casefold() in event["id"].casefold()
+                               or manual["name"].casefold() in event["name"].casefold())), None)
+            if match is None:
+                feed["events"].append(manual)
+            else:
+                match["purchaseUrl"] = manual["purchaseUrl"]
+                match["manualPurchase"] = True
+        feed["events"].sort(key=lambda event: (event["startAt"], event["id"]))
     path.parent.mkdir(parents=True, exist_ok=True)
     temp_path = None
     try:

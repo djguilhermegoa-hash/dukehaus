@@ -126,7 +126,7 @@
     }
 
     const purchase = secureUrl(event.purchaseUrl);
-    const validPurchase = purchase?.origin === "https://projetoblippy.vercel.app" && /^\/e\//.test(purchase.pathname);
+    const validPurchase = (purchase?.origin === "https://projetoblippy.vercel.app" && /^\/e\//.test(purchase.pathname)) || (purchase?.origin === "https://blipyeventos.com.br" && /^\/[a-z0-9-]+__\d+\/?$/i.test(purchase.pathname));
     const actions = append(content, "div", "ticket-actions");
     externalLink(actions, "btn btn-green", "COMPRAR INGRESSO", validPurchase ? purchase.href : organizer);
   }
