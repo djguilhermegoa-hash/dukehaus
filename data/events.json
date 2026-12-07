@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2026-12-01T23:50:38Z",
+  "syncedAt": "2026-12-07T23:38:00Z",
   "events": [
     {
-      "id": "as-bb-quer-funk",
-      "name": "AS BB QUER FUNK",
-      "startAt": "2026-12-04T23:00:00-03:00",
+      "id": "nectar",
+      "name": "NECTAR",
+      "startAt": "2026-12-11T23:00:00-03:00",
       "endAt": null,
       "status": "scheduled",
-      "flyerUrl": "https://projetoblippy.vercel.app/api/midia/d1b4e4ce-1396-47f8-9a80-b7ab28eba066",
-      "description": "DUKE HAUS, Montes Claros/MG.",
-      "startingPrice": 17.5,
+      "flyerUrl": null,
+      "description": "Funk + Pop + Bruxaria + Arca + Björk + tudo que você quiser ouvir. SANVY · AIVE · FELIPE ALKIMIN. R$ 10 antecipado ou R$ 30 consumação.",
+      "startingPrice": 10,
       "currency": "BRL",
-      "purchaseUrl": "https://projetoblippy.vercel.app/e/as-bb-quer-funk"
+      "purchaseUrl": "https://projetoblippy.vercel.app/organizador/duke-haus"
     },
     {
-      "id": "no-escuro-e-gostoso",
-      "name": "No Escuro é + Gostoso",
-      "startAt": "2026-12-05T23:00:00-03:00",
+      "id": "4shared",
+      "name": "4SHARED",
+      "startAt": "2026-12-12T23:00:00-03:00",
       "endAt": null,
       "status": "scheduled",
-      "flyerUrl": "https://projetoblippy.vercel.app/api/midia/953e3e9a-6752-416f-b66e-02b4cb8b6a34",
-      "description": "DUKE HAUS, Montes Claros/MG.",
-      "startingPrice": 22.5,
+      "flyerUrl": null,
+      "description": "Pop 2000 + Summer Eletrohits. URBANN B2B SYNTH · MARINHO (BH) · CRYST.",
+      "startingPrice": null,
       "currency": "BRL",
-      "purchaseUrl": "https://projetoblippy.vercel.app/e/no-escuro-e-gostoso"
+      "purchaseUrl": "https://projetoblippy.vercel.app/organizador/duke-haus"
     }
   ]
 }
