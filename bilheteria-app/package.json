@@ -4,9 +4,10 @@
   "type": "module",
   "dependencies": {
     "pg": "^8.13.1",
-    "qrcode": "^1.5.4"
+    "qrcode": "^1.5.4",
+    "html5-qrcode": "2.3.8"
   },
   "scripts": {
-    "build": "node --check api/index.mjs"
+    "build": "node --check api/index.mjs && mkdir -p public/vendor && cp node_modules/html5-qrcode/html5-qrcode.min.js public/vendor/html5-qrcode.min.js"
   }
 }
