@@ -37,6 +37,7 @@ async function order(req,b){
  const c=await db.connect();try{await c.query('BEGIN');const t=(await c.query('SELECT * FROM ticket_types WHERE id=$1 FOR UPDATE',[type])).rows[0];
  if(!t||!t.active||Date.parse(t.sales_end)<=Date.now())fail(409,'Ingresso indisponível.');
  if(t.price_cents>0&&(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||cpf.length!==11))fail(400,'Para Pix, informe e-mail e CPF do pagador.');
+ if(t.price_cents===0&&(await c.query("SELECT 1 FROM ticket_orders WHERE type_id=$1 AND whatsapp=$2 AND status<>'void' LIMIT 1",[type,phone])).rowCount)fail(409,'Já existe ingresso OFF para este WhatsApp neste lote. Procure a Duke se perdeu o código.');
  const count=Number((await c.query("SELECT count(*) FROM ticket_orders WHERE type_id=$1 AND status<>'void'",[type])).rows[0].count);if(count>=t.capacity)fail(409,'Lote esgotado.');
  await c.query('INSERT INTO ticket_orders(id,ticket_token,type_id,buyer_name,whatsapp,email,snapshot,status) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(id) DO NOTHING',[id,randomUUID(),type,name,phone,email||null,JSON.stringify(t),t.price_cents===0?'paid':'pending']);await c.query('COMMIT');
  }catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}o=await lookup(id);
@@ -53,9 +54,17 @@ async function order(req,b){
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
  try{config();const op=String(req.query.op||'');const b=typeof req.body==='string'?JSON.parse(req.body||'{}'):req.body||{};
- if(req.method==='POST')origin(req);
+ if(req.method==='POST'&&op!=='webhook')origin(req);
  let result;
- if(op==='catalog'&&req.method==='GET'){
+ if(op==='webhook'&&req.method==='POST'){
+ const id=String(req.query['data.id']||''),rid=String(req.headers['x-request-id']||''),parts=Object.fromEntries(String(req.headers['x-signature']||'').split(',').map(x=>x.trim().split('='))),secret=process.env.MP_WEBHOOK_SECRET;
+ if(!secret||!/^\d+$/.test(id)||!rid||!parts.ts||!parts.v1)fail(401,'Notificação inválida.');
+ const expected=createHmac('sha256',secret).update('id:'+id+';request-id:'+rid+';ts:'+parts.ts+';').digest('hex');
+ if(!eq(parts.v1,expected))fail(401,'Assinatura inválida.');
+ const p=await mp('/v1/payments/'+id);
+ if(uuid.test(String(p.external_reference||''))){const o=await lookup(p.external_reference);if(o&&verifyPayment(p,o))await refresh({...o,payment_id:id});}
+ result={ok:true};
+ }else if(op==='catalog'&&req.method==='GET'){
  result=(await db.query(`SELECT t.*,GREATEST(0,t.capacity-(SELECT count(*) FROM ticket_orders o WHERE o.type_id=t.id AND o.status<>'void')) AS remaining FROM ticket_types t WHERE t.active AND t.sales_end>now() ORDER BY t.starts_at,t.price_cents`)).rows;
  }else if(op==='order'&&req.method==='POST')result=await order(req,b);
  else if(op==='ticket'&&req.method==='POST'){await limit(req,'ticket',180);if(!uuid.test(b.id||''))fail(400,'Código inválido.');const o=await lookup(b.id);if(!o)fail(404,'Pedido não encontrado.');result=await ticket(await refresh(o));}
