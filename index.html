@@ -4,36 +4,52 @@
 <link rel="stylesheet" href="assets/duke.css?v=20261127-listas"/>
 <meta name="referrer" content="no-referrer"/>
 <script defer src="assets/duke-config.js"></script>
-<script defer src="assets/duke-events.js?v=20261207-links"></script>
-<script defer src="assets/duke-lists.js?v=20261127-listas"></script>
+<script defer src="assets/duke-events.js?v=20261215-dezembro"></script>
+<script defer src="assets/duke-lists.js?v=20261215-links"></script>
 <style>
 .weekend-hero .hero-inner{padding:52px 0 44px}.weekend-hero h1{font-size:clamp(58px,9.9vw,138px);line-height:.88;letter-spacing:-.035em;margin:20px 0}.weekend-hero h1 .light{transform:none}.weekend-hero .hero-sub{margin:0 0 24px}.birthday-banner{display:flex;flex-direction:column;gap:7px;max-width:760px;border-left:5px solid var(--pink);background:#211523;padding:16px 20px}.birthday-banner strong{font:900 clamp(20px,3.7vw,42px)/1.05 Impact,'Arial Narrow',sans-serif;color:var(--white);letter-spacing:.015em}.birthday-banner span{font-size:13px;color:var(--muted)}.weekend-hero .hero-cta{margin-top:23px}.weekend-hero .hero-meta{margin-top:25px}.program{padding-top:45px}.program-link{display:inline-flex;margin:0 0 18px}.header-nav .nav-primary{white-space:nowrap}@media(max-width:700px){.weekend-hero .hero-inner{padding:36px 0 30px}.weekend-hero h1{font-size:clamp(43px,11.6vw,76px)}.birthday-banner{padding:12px 14px}.weekend-hero .hero-cta .btn{flex:1 1 140px}.program{padding-top:34px}.header-nav>a[href="#programacao"]{display:inline-flex;font-size:9px}.header-nav{gap:9px}} 
 #birthday-card[hidden]{display:none!important}
+.weekend-promos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1040px}
+.weekend-promos .birthday-banner{max-width:none}
+.double-banner{border-left-color:var(--lime);background:#24291a}
+.double-banner strong{color:var(--lime)}
+#events:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:17px}
+#events .event{border-top:4px solid var(--accent)}
+#events .event-poster-empty{aspect-ratio:16/9;min-height:128px}
+#events .event-poster-empty::before{font-size:clamp(90px,12vw,155px)}
+#events .event h3{font-size:clamp(29px,3.4vw,48px)}
+@media(max-width:850px){#events:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.weekend-promos,#events:not([hidden]){grid-template-columns:1fr}#events .event h3{font-size:clamp(34px,9vw,48px)}}
+
 </style>
 </head><body><div aria-hidden="true" class="noise"></div>
-<div aria-hidden="true" class="ticker"><div class="ticker-track"><span>✳ DUKE HAUS ✳ MONTES CLAROS ✳ A NOITE É DE QUEM VIVE ✳</span><span>✳ DUKE HAUS ✳ MONTES CLAROS ✳ A NOITE É DE QUEM VIVE ✳</span></div></div>
+<div aria-hidden="true" class="ticker"><div class="ticker-track"><span>✳ DUKE HAUS ✳ ANIVERSARIANTES DE DEZEMBRO OFF ATÉ 01H · SEX + SÁB ✳ SEXTA: XEQUE MATE EM DOBRO ATÉ 01H ✳</span><span>✳ DUKE HAUS ✳ ANIVERSARIANTES DE DEZEMBRO OFF ATÉ 01H · SEX + SÁB ✳ SEXTA: XEQUE MATE EM DOBRO ATÉ 01H ✳</span></div></div>
 <div class="header-shell"><header class="header wrap"><a aria-label="Duke Haus" class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span></a><nav class="header-nav"><a href="#programacao">PROGRAMAÇÃO</a><a class="nav-lists nav-primary" href="#listas">LISTAS</a><a href="#ingressos">INGRESSOS</a></nav></header></div>
 <main id="inicio">
 <section class="hero weekend-hero" aria-labelledby="weekend-title"><div aria-hidden="true" class="hero-symbol">✳</div><div class="wrap hero-inner">
-  <div class="eyebrow">DUKE HAUS · 11 + 12 DE DEZEMBRO</div>
-  <h1 id="weekend-title">NECTAR<br/><span class="light">4SHARED.</span></h1>
-  <p class="hero-sub">Sexta de funk, pop e bruxaria. Sábado de pop 2000 e Summer Eletrohits.</p>
-  <div class="hero-cta"><a class="btn btn-green" href="https://projetoblippy.vercel.app/organizador/duke-haus" target="_blank" rel="noopener noreferrer">COMPRAR INGRESSO ↗</a></div>
+  <div class="eyebrow">DUKE HAUS · 18, 19 + 26 DE DEZEMBRO</div>
+  <h1 id="weekend-title">DEZEMBRO<br/><span class="light">É NOSSO.</span></h1>
+  <p class="hero-sub">Poperia — GAYTROSPECTIVA, Natal Burlesque e ESBÓRNIA no Corredor Cultural. Confira a programação completa.</p>
+  <div class="weekend-promos">
+    <div class="birthday-banner"><span>18 + 19 DE DEZEMBRO · SEXTA E SÁBADO</span><strong>ANIVERSARIANTES DE DEZEMBRO: OFF ATÉ 01H</strong><span>Entrada gratuita para aniversariantes de dezembro nas duas noites.</span></div>
+    <div class="birthday-banner double-banner"><span>18 DE DEZEMBRO · SEXTA</span><strong>XEQUE MATE EM DOBRO ATÉ 01H</strong><span>Promoção durante a Poperia — GAYTROSPECTIVA.</span></div>
+  </div>
+  <div class="hero-cta"><a class="btn btn-green" href="https://blipy.app.br/organizador/duke-haus" target="_blank" rel="noopener noreferrer">COMPRAR INGRESSO ↗</a></div>
   <div class="hero-meta" id="hero-events" hidden></div>
 </div></section>
 <section class="program wrap" id="programacao" aria-labelledby="program-title">
   <div class="section-head reveal">
-    <div><div class="eyebrow">AGENDA</div><h2 id="program-title">SEU FINAL<br/><span>DE SEMANA.</span></h2></div>
+    <div><div class="eyebrow">AGENDA</div><h2 id="program-title">PROGRAMAÇÃO<br/><span>DE DEZEMBRO.</span></h2></div>
     <p>Agenda oficial da Duke Haus na Blipy. Confira os flyers e garanta seu ingresso.</p>
   </div>
-  <a class="btn btn-outline program-link" href="https://projetoblippy.vercel.app/organizador/duke-haus" target="_blank" rel="noopener noreferrer">VER PROGRAMAÇÃO NA BLIPY ↗</a>
+  <a class="btn btn-outline program-link" href="https://blipy.app.br/organizador/duke-haus" target="_blank" rel="noopener noreferrer">VER PROGRAMAÇÃO NA BLIPY ↗</a>
   <div class="carousel-controls" id="event-controls" hidden>
     <button class="btn btn-outline" id="prev-event" type="button" aria-label="Eventos anteriores" aria-controls="events">←</button>
     <button class="btn btn-outline" id="next-event" type="button" aria-label="Próximos eventos" aria-controls="events">→</button>
   </div>
-  <div class="events" id="events" aria-label="Carrossel de próximos eventos"></div>
+  <div class="events" id="events" aria-label="Próximos eventos em destaque"></div>
   <p class="fineprint" id="event-status" role="status"></p>
-  <noscript><p class="fineprint">Consulte a <a href="https://projetoblippy.vercel.app/organizador/duke-haus">programação na Blipy</a>.</p></noscript>
+  <noscript><p class="fineprint">Consulte a <a href="https://blipy.app.br/organizador/duke-haus">programação na Blipy</a>.</p></noscript>
 </section>
 <section class="lists" id="listas" aria-labelledby="lists-title">
   <div class="wrap">
@@ -103,6 +119,6 @@
 
 
 
-<section class="ticket-section" id="ingressos"><div class="wrap"><div class="eyebrow">DUKE HAUS / INGRESSOS</div><h2>SEM<br/>COMPLICAÇÃO.</h2><p>Garanta seu ingresso na nova página da Duke Haus na Blipy.</p><div class="hero-cta"><a class="btn" href="https://projetoblippy.vercel.app/organizador/duke-haus" rel="noopener noreferrer" target="_blank">COMPRAR INGRESSO</a></div></div></section></main>
+<section class="ticket-section" id="ingressos"><div class="wrap"><div class="eyebrow">DUKE HAUS / INGRESSOS</div><h2>SEM<br/>COMPLICAÇÃO.</h2><p>Garanta seu ingresso na nova página da Duke Haus na Blipy.</p><div class="hero-cta"><a class="btn" href="https://blipy.app.br/organizador/duke-haus" rel="noopener noreferrer" target="_blank">COMPRAR INGRESSO</a></div></div></section></main>
 <footer class="footer wrap"><div class="footer-row"><a aria-label="Duke Haus" class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span></a><div class="footer-nav"><a href="#programacao">PROGRAMAÇÃO</a><a href="#ingressos">INGRESSOS</a><a class="nav-lists" href="#listas">LISTAS</a><a href="https://instagram.com/dukehaus" rel="noopener noreferrer" target="_blank">INSTAGRAM ↗</a><a href="https://wa.me/5538991047305" rel="noopener noreferrer" target="_blank">WHATSAPP ↗</a></div></div><div class="copyright">© DUKE HAUS · MONTES CLAROS, MG · A NOITE É DE QUEM VIVE.</div></footer><a aria-label="WhatsApp da Duke Haus" class="floating-wa" href="https://wa.me/5538991047305" rel="noopener noreferrer" target="_blank"><span class="whatsapp-mark" aria-hidden="true"></span></a>
 </body></html>

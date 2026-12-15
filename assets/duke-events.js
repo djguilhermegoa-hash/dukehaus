@@ -1,5 +1,5 @@
 (() => {
-  const organizer = "https://projetoblippy.vercel.app/organizador/duke-haus";
+  const organizer = "https://blipy.app.br/organizador/duke-haus";
   const timeZone = "America/Sao_Paulo";
   const dateTime = new Intl.DateTimeFormat("pt-BR", {timeZone, dateStyle: "full", timeStyle: "short"});
   const badgeDate = new Intl.DateTimeFormat("pt-BR", {timeZone, weekday: "short", day: "numeric", month: "short"});
@@ -12,7 +12,7 @@
   const next = document.getElementById("next-event");
   const status = document.getElementById("event-status");
   const hero = document.getElementById("hero-events");
-  const cacheKey = "dukehaus-events-v1";
+  const cacheKey = "dukehaus-events-v2";
   const accents = ["#b8ff30", "#ff49a9", "#dcff54"];
   let feed;
   let fetchedAt = 0;
@@ -122,13 +122,13 @@
       append(content, "p", "event-line", "Ingressos esgotados");
     } else if (Number.isFinite(event.startingPrice) && event.startingPrice >= 0 &&
         (event.currency === "BRL" || event.currency == null)) {
-      append(content, "p", "event-line", `Ingressos a partir de ${money.format(event.startingPrice)}`);
+      append(content, "p", "event-line", event.startingPrice === 0 ? "Ingressos gratuitos disponíveis" : `Ingressos a partir de ${money.format(event.startingPrice)}`);
     }
 
     const purchase = secureUrl(event.purchaseUrl);
-    const validPurchase = (purchase?.origin === "https://projetoblippy.vercel.app" && /^\/e\//.test(purchase.pathname)) || (purchase?.origin === "https://blipyeventos.com.br" && /^\/[a-z0-9-]+__\d+\/?$/i.test(purchase.pathname));
+    const validPurchase = (["https://blipy.app.br", "https://projetoblippy.vercel.app"].includes(purchase?.origin) && /^\/e\//.test(purchase.pathname)) || (purchase?.origin === "https://blipyeventos.com.br" && /^\/[a-z0-9-]+__\d+\/?$/i.test(purchase.pathname));
     const actions = append(content, "div", "ticket-actions");
-    externalLink(actions, "btn btn-green", "COMPRAR INGRESSO", validPurchase ? purchase.href : organizer);
+    externalLink(actions, "btn btn-green", event.startingPrice === 0 ? "RETIRAR INGRESSO GRÁTIS" : "COMPRAR INGRESSO", validPurchase ? purchase.href : organizer);
   }
 
   function updateControls() {
@@ -162,7 +162,7 @@
     hero.hidden = events.length === 0;
     for (const [index, event] of events.entries()) {
       renderCard(event, index);
-      if (index < 2) {
+      if (index < 3) {
         const item = append(hero, "span");
         append(item, "b", "", `✳ ${heroDate.format(new Date(event.startAt)).replaceAll(".", "").toUpperCase()}`);
         item.append(document.createTextNode(` — ${event.name.toUpperCase()}`));

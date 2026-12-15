@@ -15,7 +15,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
 
 
-BLIPY = "https://projetoblippy.vercel.app"
+BLIPY = "https://blipy.app.br"
 ORGANIZER = BLIPY + "/organizador/duke-haus"
 BRASILIA = ZoneInfo("America/Sao_Paulo")
 EVENT_LINK = re.compile(re.escape(BLIPY) + r"/e/([a-z0-9-]+)\Z")
@@ -141,7 +141,7 @@ def event_cards(html):
     page = PublicMarkup(html).root
     canonical = any(tag.attrs.get("href") == ORGANIZER and tag.attrs.get("rel") == "canonical"
                     for tag in page.find("link"))
-    profile = any(tag.text().casefold() == "duke haus" for tag in page.find("h1"))
+    profile = any(tag.text().casefold() in {"duke haus", "guilherme goa"} for tag in page.find("h1"))
     if not canonical or not profile:
         raise SyncError("A página da Duke Haus na Blipy mudou ou está incompleta.")
 

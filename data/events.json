@@ -1,32 +1,42 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2026-12-07T23:38:00Z",
+  "syncedAt": "2026-12-15T22:08:03Z",
   "events": [
     {
-      "id": "nectar",
-      "name": "NECTAR",
-      "startAt": "2026-12-11T23:00:00-03:00",
+      "id": "poperia-gaytrospectiva",
+      "name": "Poperia - GAYTROSPECTIVA",
+      "startAt": "2026-12-18T23:00:00-03:00",
       "endAt": null,
       "status": "scheduled",
-      "flyerUrl": "assets/nectar-2026-12-11.webp",
-      "description": "Funk + Pop + Bruxaria + Arca + Björk + tudo que você quiser ouvir. SANVY · AIVE · FELIPE ALKIMIN. R$ 10 antecipado ou R$ 30 consumação.",
-      "startingPrice": 10,
+      "flyerUrl": null,
+      "description": "Duke Haus · Sexta-feira. Xeque Mate em dobro até 01h. Aniversariantes de dezembro OFF até 01h.",
+      "startingPrice": 0,
       "currency": "BRL",
-      "purchaseUrl": "https://projetoblippy.vercel.app/e/nectar-sexta-feira",
-      "manualPurchase": true
+      "purchaseUrl": "https://blipy.app.br/e/poperia-gaytrospectiva"
     },
     {
-      "id": "4shared",
-      "name": "4SHARED",
-      "startAt": "2026-12-12T23:00:00-03:00",
+      "id": "natal-burlesque",
+      "name": "NATAL BURLESQUE",
+      "startAt": "2026-12-19T23:00:00-03:00",
       "endAt": null,
       "status": "scheduled",
-      "flyerUrl": "assets/4shared-2026-12-12.webp",
-      "description": "Pop 2000 + Summer Eletrohits. URBANN B2B SYNTH · MARINHO (BH) · CRYST.",
-      "startingPrice": null,
+      "flyerUrl": null,
+      "description": "Duke Haus · Sábado. Aniversariantes de dezembro OFF até 01h.",
+      "startingPrice": 17.5,
       "currency": "BRL",
-      "purchaseUrl": "https://blipyeventos.com.br/4sharedcom-4o-edicao__27665/",
-      "manualPurchase": true
+      "purchaseUrl": "https://blipy.app.br/e/natal-burlesque"
+    },
+    {
+      "id": "esbornia",
+      "name": "ESBÓRNIA",
+      "startAt": "2026-12-26T19:00:00-03:00",
+      "endAt": null,
+      "status": "scheduled",
+      "flyerUrl": null,
+      "description": "Dona Eva — Corredor Cultural. Entrada gratuita até 21h, com retirada de ingresso pela Blipy.",
+      "startingPrice": 0,
+      "currency": "BRL",
+      "purchaseUrl": "https://blipy.app.br/e/esbornia"
     }
   ]
 }

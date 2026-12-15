@@ -114,7 +114,7 @@
 
     const purchaseUrl = list?.advancePurchaseUrl;
     const hasAdvancePurchase = typeof purchaseUrl === "string" &&
-      /^https:\/\/projetoblippy\.vercel\.app\/e\/[a-z0-9-]+$/.test(purchaseUrl);
+      /^https:\/\/(?:projetoblippy\.vercel\.app|blipy\.app\.br)\/e\/[a-z0-9-]+$/.test(purchaseUrl);
     $("off-advance").hidden = !hasAdvancePurchase;
     if (hasAdvancePurchase) $("off-advance-link").href = purchaseUrl;
     else $("off-advance-link").removeAttribute("href");
