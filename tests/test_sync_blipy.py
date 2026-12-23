@@ -88,6 +88,23 @@ class SyncTests(unittest.TestCase):
             update_feed(path, NOW, fake_feed(organizer(count=0)))
             self.assertEqual(json.loads(path.read_text())["events"], [])
 
+    def test_curated_presentation_keeps_live_ticket_data_and_does_not_resurrect_events(self):
+        card = CARD.format(slug="um", price="")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "events.json"
+            fetch = fake_feed(organizer(card, count=1), um=details(27))
+            feed = update_feed(path, NOW, fetch)
+            feed["events"][0].update(flyerUrl="assets/novo.webp", description="Line-up confirmado",
+                                     startingPrice=99, manualPresentation=True)
+            path.write_text(json.dumps(feed), encoding="utf-8")
+            updated = update_feed(path, NOW, fetch)["events"][0]
+            self.assertEqual(updated["flyerUrl"], "assets/novo.webp")
+            self.assertEqual(updated["description"], "Line-up confirmado")
+            self.assertEqual(updated["startingPrice"], 15)
+            self.assertEqual(updated["purchaseUrl"], BLIPY + "/e/um")
+            self.assertTrue(updated["manualPresentation"])
+            self.assertEqual(update_feed(path, NOW, fake_feed(organizer(count=0)))["events"], [])
+
     def test_explicit_empty_profile_without_upcoming_section(self):
         page = (f'<link rel="canonical" href="{ORGANIZER}"><h1>Duke Haus</h1>'
                 '<span>Nenhum evento à venda</span>')

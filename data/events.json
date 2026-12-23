@@ -1,30 +1,19 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2026-12-15T22:08:03Z",
+  "syncedAt": "2026-12-23T03:15:05Z",
   "events": [
     {
-      "id": "poperia-gaytrospectiva",
-      "name": "Poperia - GAYTROSPECTIVA",
-      "startAt": "2026-12-18T23:00:00-03:00",
-      "endAt": null,
+      "id": "natal-open-bar",
+      "name": "NATAL OPEN BAR",
+      "startAt": "2026-12-25T23:59:00-03:00",
+      "endAt": "2026-12-26T04:30:00-03:00",
       "status": "scheduled",
-      "flyerUrl": null,
-      "description": "Duke Haus · Sexta-feira. Xeque Mate em dobro até 01h. Aniversariantes de dezembro OFF até 01h.",
-      "startingPrice": 0,
+      "flyerUrl": "assets/natal-open-bar-2026-12-25.webp",
+      "description": "Duke Haus · Jottajoy, Maxx e Cryst. Open bar a noite toda de gin, vodka e energético tropical, melancia e tradicional + 1 hora de Xeque Mate (ou até durar o estoque).",
+      "startingPrice": 33,
       "currency": "BRL",
-      "purchaseUrl": "https://blipy.app.br/e/poperia-gaytrospectiva"
-    },
-    {
-      "id": "natal-burlesque",
-      "name": "NATAL BURLESQUE",
-      "startAt": "2026-12-19T23:00:00-03:00",
-      "endAt": null,
-      "status": "scheduled",
-      "flyerUrl": null,
-      "description": "Duke Haus · Sábado. Aniversariantes de dezembro OFF até 01h.",
-      "startingPrice": 55,
-      "currency": "BRL",
-      "purchaseUrl": "https://blipy.app.br/e/natal-burlesque"
+      "purchaseUrl": "https://blipy.app.br/e/natal-open-bar",
+      "manualPresentation": true
     },
     {
       "id": "esbornia",
@@ -37,6 +26,19 @@
       "startingPrice": 0,
       "currency": "BRL",
       "purchaseUrl": "https://blipy.app.br/e/esbornia"
+    },
+    {
+      "id": "super-after-esbornia",
+      "name": "SUPER AFTER — ESBÓRNIA",
+      "startAt": "2026-12-26T23:59:00-03:00",
+      "endAt": "2026-12-27T05:00:00-03:00",
+      "status": "scheduled",
+      "flyerUrl": "assets/super-after-esbornia-2026-12-26.webp",
+      "description": "Duke Haus · Jottajoy, Marinho e Gusmã. O preço vigente dos ingressos é o exibido na Blipy.",
+      "startingPrice": 17.5,
+      "currency": "BRL",
+      "purchaseUrl": "https://blipy.app.br/e/super-after-esbornia",
+      "manualPresentation": true
     }
   ]
 }

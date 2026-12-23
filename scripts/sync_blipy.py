@@ -304,6 +304,17 @@ def update_feed(path, now, fetch=fetch_html):
         except (OSError, ValueError):
             manual_events = []
         for manual in manual_events:
+            # Apply curated artwork and copy only to matching published events;
+            # purchase URL, ticket price, dates and status remain authoritative from Blipy.
+            if manual.get("manualPresentation"):
+                match = next((event for event in feed["events"]
+                              if event["id"] == manual["id"]
+                              and event["startAt"][:10] == manual["startAt"][:10]), None)
+                if match is not None:
+                    for key in ("flyerUrl", "description"):
+                        if manual.get(key):
+                            match[key] = manual[key]
+                    match["manualPresentation"] = True
             if not manual.get("manualPurchase"):
                 continue
             if datetime.fromisoformat(manual["endAt"] or manual["startAt"]) <= now:
