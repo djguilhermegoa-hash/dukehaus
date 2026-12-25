@@ -4,12 +4,12 @@
   "events": [
     {
       "id": "natal-open-bar",
-      "name": "NATAL OPEN BAR",
+      "name": "NATAL OPEN BAR — A NOITE TODA",
       "startAt": "2026-12-25T23:59:00-03:00",
       "endAt": "2026-12-26T04:30:00-03:00",
       "status": "scheduled",
       "flyerUrl": "assets/natal-open-bar-2026-12-25.webp",
-      "description": "Duke Haus · Jottajoy, Maxx e Cryst. Open bar a noite toda de gin, vodka e energético tropical, melancia e tradicional + 1 hora de Xeque Mate (ou até durar o estoque).",
+      "description": "Open bar a noite toda: gin, vodka e energético tropical, melancia e tradicional + 1 hora de Xeque Mate (ou até durar o estoque). Duke Haus · Jottajoy, Maxx e Cryst.",
       "startingPrice": 33,
       "currency": "BRL",
       "purchaseUrl": "https://blipy.app.br/e/natal-open-bar",
@@ -19,7 +19,7 @@
       "id": "esbornia",
       "name": "ESBÓRNIA",
       "startAt": "2026-12-26T19:00:00-03:00",
-      "endAt": null,
+      "endAt": "2026-12-26T21:00:00-03:00",
       "status": "scheduled",
       "flyerUrl": "assets/esbornia-2026-12-26.webp",
       "description": "Dona Eva — Corredor Cultural. Sanvy, Bates, bernaDJete, Felipe Alkimin, Adrimking e Myky. Entrada gratuita até 21h, com retirada de ingresso pela Blipy.",
